@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0a">
+<title>♡ Seninle ♡</title>
+<style>
+  :root { --green:#39ff7a; --green-soft:#baffcf; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:#effff3;
+    background:
+      linear-gradient(rgba(57,255,122,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(57,255,122,.025) 1px,transparent 1px),
+      radial-gradient(ellipse at 50% 42%,rgba(22,92,48,.22),transparent 58%),
+      #080d0a;
+    background-size:38px 38px,38px 38px,auto,auto;
+    font-family:Georgia,"Times New Roman",serif;
+  }
+  .floating-hearts { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .float-heart {
+    position:absolute; bottom:-55px; color:var(--green);
+    text-shadow:0 0 7px var(--green),0 0 17px rgba(57,255,122,.75),0 0 32px rgba(57,255,122,.35);
+    animation:float-up linear infinite; opacity:0;
+  }
+  @keyframes float-up {
+    0% { transform:translate3d(0,0,0) rotate(0) scale(.65); opacity:0; }
+    12% { opacity:.85; }
+    85% { opacity:.75; }
+    100% { transform:translate3d(var(--drift),-115vh,0) rotate(28deg) scale(1.12); opacity:0; }
+  }
+  .page { position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:28px 18px 50px; }
+  header { width:min(960px,100%); display:flex; justify-content:center; padding:8px 0 22px; }
+  .brand { color:#9dffb8; letter-spacing:.2em; font-size:.82rem; text-shadow:0 0 12px rgba(57,255,122,.55); }
+  .hero { width:min(760px,100%); min-height:690px; display:grid; place-items:center; position:relative; isolation:isolate; }
+  .heart-scene {
+    position:absolute; width:min(92vw,650px); aspect-ratio:1; left:50%; top:50%;
+    transform:translate(-50%,-50%); perspective:900px; z-index:-1; pointer-events:none;
+  }
+  .heart-halo {
+    position:absolute; inset:15%; border-radius:50%;
+    background:radial-gradient(circle,rgba(57,255,122,.13),rgba(57,255,122,.035) 43%,transparent 72%);
+    filter:blur(24px);
+  }
+  .heart-stack { position:absolute; inset:0; transform-style:preserve-3d; }
+  .depth-heart {
+    position:absolute; inset:0; display:grid; place-items:center;
+    transform-style:preserve-3d; opacity:0;
+    animation:fly-forward 7s linear infinite;
+    animation-delay:var(--delay);
+  }
+  .depth-heart svg { width:100%; height:100%; overflow:visible; }
+  .depth-heart path { fill:rgba(57,255,122,.012); stroke:var(--green); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round;
+    filter:drop-shadow(0 0 4px var(--green)) drop-shadow(0 0 11px rgba(57,255,122,.9)) drop-shadow(0 0 27px rgba(57,255,122,.45)); }
+  @keyframes fly-forward {
+    0% { transform:translateZ(-520px) scale(.08); opacity:0; }
+    8% { opacity:.72; }
+    70% { opacity:.85; }
+    100% { transform:translateZ(320px) scale(1.35); opacity:0; }
+  }
+  .message {
+    width:min(650px,100%); padding:clamp(28px,6vw,54px) clamp(22px,5vw,48px);
+    text-align:center; border:1px solid rgba(91,255,142,.3); border-radius:28px;
+    background:rgba(5,15,9,.76); backdrop-filter:blur(8px);
+    box-shadow:0 0 38px rgba(45,255,112,.13),inset 0 0 28px rgba(45,255,112,.035);
+    animation:appear 1.5s ease both;
+  }
+  @keyframes appear { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  h1 { margin:0 0 15px; color:#85ffa6; font-size:clamp(2.1rem,8vw,4rem); letter-spacing:.1em; text-shadow:0 0 18px rgba(57,255,120,.55); }
+  .to { margin:0 0 26px; color:#c6ffd5; font-size:1.05rem; letter-spacing:.08em; }
+  h2 { margin:0 0 18px; color:#f1fff4; font-size:clamp(1.25rem,4vw,1.85rem); font-weight:normal; }
+  .dedication { max-width:540px; margin:0 auto 24px; color:#d9e9dd; font-size:clamp(1.02rem,2.8vw,1.2rem); line-height:1.85; }
+  .love { margin:0; color:#83ffa5; font-size:clamp(1.35rem,4vw,1.8rem); text-shadow:0 0 14px rgba(57,255,120,.35); }
+  .signature { margin:12px 0 0; color:#b7cbbb; font-size:1rem; font-style:italic; }
+  .timer-card { width:min(650px,100%); margin:0 auto 26px; padding:24px 18px; text-align:center; border:1px solid rgba(91,255,142,.22); border-radius:22px; background:rgba(5,15,9,.72); box-shadow:0 0 25px rgba(45,255,112,.07); }
+  .timer-title { margin:0 0 17px; color:#a5ffbc; font-size:1rem; letter-spacing:.13em; }
+  .timer { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .unit strong { display:block; color:#effff3; font-family:Arial,sans-serif; font-size:clamp(1.45rem,5vw,2.2rem); font-weight:500; text-shadow:0 0 12px rgba(57,255,122,.35); font-variant-numeric:tabular-nums; }
+  .unit span { display:block; margin-top:6px; color:#a9c4b0; font: .72rem Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  footer { margin-top:auto; padding-top:12px; color:#769780; font-size:.82rem; letter-spacing:.08em; text-align:center; }
+  @media(max-width:430px) {
+    .hero { min-height:620px; }
+    .message { border-radius:22px; }
+    .timer { gap:4px; }
+    .unit span { font-size:.62rem; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:30s !important; scroll-behavior:auto !important; }
+    .message { animation:none; }
+  }
+</style>
+</head>
+<body>
+<div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+<main class="page">
+  <header><div class="brand">♡ BİZE AİT KÜÇÜK BİR DÜNYA ♡</div></header>
+
+  <section class="hero" aria-label="Sana özel mesaj">
+    <div class="heart-scene" aria-hidden="true">
+      <div class="heart-halo"></div>
+      <div class="heart-stack" id="heartStack"></div>
+    </div>
+    <article class="message">
+      <h1>♡ SENİNLE ♡</h1>
+      <p class="to">♡ 𝒰𝓁𝒶𝓈̧'a, sadece sana ♡</p>
+      <h2>Benim en güzel tesadüfüm...</h2>
+      <p class="dedication">Bu koca dünyada milyonlarca insanın arasından kalbimin seni bulması, hayatımın en güzel hikâyesi oldu.</p>
+      <p class="love">Seni çok seviyorum. ♡</p>
+      <p class="signature">Sadece sana, kalbimden...</p>
+    </article>
+  </section>
+
+  <section class="timer-card" aria-label="Birlikte geçen zaman">
+    <p class="timer-title">♡ SENİNLE GEÇEN ZAMAN ♡</p>
+    <div class="timer">
+      <div class="unit"><strong id="days">0</strong><span>Gün</span></div>
+      <div class="unit"><strong id="hours">00</strong><span>Saat</span></div>
+      <div class="unit"><strong id="minutes">00</strong><span>Dakika</span></div>
+      <div class="unit"><strong id="seconds">00</strong><span>Saniye</span></div>
+    </div>
+  </section>
+  <footer>24 KASIM 2026 · ♡</footer>
+</main>
+
+<script>
+  // Ekranın çevresinde uçuşan neon yeşil kalpler
+  const floating = document.getElementById('floatingHearts');
+  for (let i = 0; i < 32; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'float-heart';
+    heart.textContent = '♥';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (11 + Math.random() * 22) + 'px';
+    heart.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+    heart.style.animationDuration = (9 + Math.random() * 13) + 's';
+    heart.style.animationDelay = (-Math.random() * 22) + 's';
+    floating.appendChild(heart);
+  }
+
+  // Yüklenen "İç İçe Kalpler" animasyonunun yeşil neon uyarlaması
+  const HEART_PATH = 'M100 178 L32 112 C6 86 10 48 38 30 C62 14 90 22 100 44 C110 22 138 14 162 30 C190 48 194 86 168 112 Z';
+  const stack = document.getElementById('heartStack');
+  const count = 14, duration = 7, step = duration / count;
+  for (let i = 0; i < count; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'depth-heart';
+    heart.style.setProperty('--delay', -(i * step).toFixed(3) + 's');
+    heart.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><path d="${HEART_PATH}"></path></svg>`;
+    stack.appendChild(heart);
+  }
+
+  // Sayaç: 24 Kasım 2026, saat 00.00 (Türkiye saati)
+  const startDate = new Date('2026-11-24T00:00:00+03:00');
+  const pad = n => String(n).padStart(2, '0');
+  function updateTimer() {
+    let diff = Math.max(0, Date.now() - startDate.getTime());
+    const totalSeconds = Math.floor(diff / 1000);
+    document.getElementById('days').textContent = Math.floor(totalSeconds / 86400);
+    document.getElementById('hours').textContent = pad(Math.floor(totalSeconds % 86400 / 3600));
+    document.getElementById('minutes').textContent = pad(Math.floor(totalSeconds % 3600 / 60));
+    document.getElementById('seconds').textContent = pad(totalSeconds % 60);
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>
